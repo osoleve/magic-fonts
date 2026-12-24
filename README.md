@@ -139,8 +139,10 @@ tokenizer's ranked merges and pre-tokenization. For example, after `un` in
 `uncharacteristically`, the font picks `characteristic` + `ally` where
 the reference picks `character` + `ist` + `ically`.
 
-Soft wraps, style boundaries and script changes may split runs. A word
-re-shaped at the start of a line may lose the previous line's space prefix.
+Soft wraps, style boundaries and script changes may split runs. The editor
+keeps leading spaces together with the word when all lines fit. If any line
+needs wrapping, the browser may shape a leading space separately or drop
+the previous line's space prefix when shaping the first word of a line.
 Emoji are shaped independently of surrounding punctuation. Unsupported
 scripts, arbitrary partial UTF-8 bytes and model control symbols are outside
 the compiled set. Use the source tokenizer for authoritative token counts.

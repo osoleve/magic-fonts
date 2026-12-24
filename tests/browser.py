@@ -47,7 +47,7 @@ def check(page, site=None):
     page.check("#expand")
     assert editor.screenshot() != compact
     if not site:
-        page.locator(".desk").screenshot(path=ROOT / "Emoji.png")
+        page.locator(".desk").screenshot(path=ROOT / "Emoji.png", animations="disabled")
     page.check("#spaces")
     assert page.is_visible("#proof")
     assert editor.input_value() == sample
@@ -83,6 +83,18 @@ def check(page, site=None):
     assert page.evaluate("window.copied") == text
     page.click("#resetText")
     assert editor.input_value() == saved
+    # In a wrapping textarea Chrome can split the initial space off the word.
+    # Compare the actual ink with the same short text shaped without wrapping.
+    for width in (390, 1280):
+        page.set_viewport_size({"width": width, "height": 844})
+        for example in (" cat", "cat\n cat"):
+            editor.fill(example)
+            actual = editor.screenshot()
+            reference = editor.screenshot(style="#editor{white-space:pre!important}")
+            assert actual == reference, (width, example)
+        editor.fill(" cat" * 30)
+        assert editor.evaluate("e => e.scrollWidth <= e.clientWidth"), width
+    page.click("#resetText")
     assert not requests, requests
     if site:
         for selector, name in (("nav a.action", "InklingTypePro-Regular.ttf"),
