@@ -1,0 +1,4 @@
+fonttools==4.53.1
+uharfbuzz==0.57.0
+brotli==1.2.1
+tokenizers==0.22.1

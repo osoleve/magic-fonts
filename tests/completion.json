@@ -1,0 +1,23 @@
+{
+  "model": "inkling-2-mini",
+  "temperature": 0.76,
+  "seed": 42,
+  "max_tokens": 128,
+  "prompt": "The apprentice opened the spellbook. In the margin, in tiny violet letters,",
+  "text": " a warning glowed:\n\n\"The wizard must learn that magic is not a weapon. It is a responsibility.\"\n\nThe apprentice smiled.\n\nHe had been told every story.\n\nThe wizard who conquered kingdoms.\n\nThe wizard who saved cities.\n\nThe wizard who ruled with absolute power.\n\nBut the apprentice had never heard the story of the wizard who learned that doing good was not enough.\n\nHe also had to protect it.\n\nThe apprentice closed the book.\n\nThe wizard was waiting.\n\n---\n\nThe wizard sat alone in the corner.\n\n",
+  "token_ids": [
+    149878,163165,192556,302,25,68014,
+    1,371,220,38759,150390,151624,149890,167297,149884,149935,149878,170568,13,150129,149884,149878,159563,13,1,68014,
+    371,220,38217,193313,13,68014,
+    1198,150105,150116,153721,150710,152627,13,68014,
+    371,220,38759,150180,220,36773,302,161410,134031,13,68014,
+    371,220,38759,150180,159493,160723,13,68014,
+    371,220,38759,150180,150960,1798,149899,154405,150604,13,68014,
+    1748,149876,220,38217,150105,151216,157796,149876,152627,149879,149876,220,38759,150180,157374,149890,152640,150494,149933,149935,152188,13,68014,
+    1198,150056,150105,149882,154476,149921,13,68014,
+    371,220,38217,154441,149876,151052,13,68014,
+    371,220,38759,149933,159473,13,68014,
+    68070,68014,
+    371,220,38759,152377,156566,149881,149876,159167,13,68014
+  ]
+}

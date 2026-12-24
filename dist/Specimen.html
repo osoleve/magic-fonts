@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Type a word, add a space or expand an emoji. InklingTypePro shows Inkling-2-Mini token boundaries and IDs using OpenType.">
+<meta property="og:title" content="InklingTypePro · Magic Fonts">
+<meta property="og:description" content="Two emoji. Four tokens. Try the font that shows token IDs as you type.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osoleve.github.io/magic-fonts/">
+<meta property="og:image" content="https://osoleve.github.io/magic-fonts/Preview.png">
+<meta property="og:image:alt" content="InklingTypePro showing token brackets and IDs beneath a sentence about a wizard.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%236241bd' d='M2 37 8 18l11-5 10 10-5 11-20 5 10-11a4 4 0 1 0-2-2ZM18 10l3-3 14 14-3 3ZM33 0q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z'/%3E%3C/svg%3E">
+<title>InklingTypePro · Magic Fonts</title>
+<style>
+@font-face{font-family:InklingTypePro;src:url("InklingTypePro-Regular.woff2") format("woff2");font-display:swap}
+:root{--paper:#f7f5ee;--white:#fffefa;--ink:#211c2c;--muted:#665f70;--line:#d6d1cb;--violet:#6241bd;--soft:#eee9fa;--serif:Georgia,"Times New Roman",serif;--mono:"Cascadia Mono",Consolas,monospace;--sans:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#e0d3ff;color:#251243}
+a{color:var(--violet);text-underline-offset:3px}
+button,select,input{cursor:pointer}
+button,select{border:0;background:none;color:inherit;font:inherit}
+button,a.action{display:inline-flex;gap:9px;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;border-radius:7px;font-size:14px;font-weight:600;padding:10px 15px;line-height:1.3;transition:background .16s,color .16s}
+button:hover,select:hover{background:#f0edf4;color:var(--violet)}
+:focus-visible{outline:3px solid #a18be7;outline-offset:3px}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.action{color:white;background:var(--ink)}
+.action:hover{background:var(--violet);color:white}
+.wrap{width:min(1180px,89vw);margin:auto}
+header,nav,.brand,.hero,.bar,.group,.size,footer,.sample,.hint,.legend{display:flex;align-items:center}
+header,.bar,footer,.hero,.legend{justify-content:space-between}
+header{height:86px;border-bottom:1px solid #c7c2bd}
+.brand{gap:10px;font:700 26px/1 var(--serif);letter-spacing:-1.3px}
+.brand svg{width:40px;height:40px}
+nav{gap:16px}nav button{gap:4px}
+nav .action{padding:12px 19px}
+.hero{position:relative;min-height:265px;padding:40px 0 44px}
+.eyebrow{font:600 13px var(--mono);color:var(--violet);letter-spacing:1.7px;text-transform:uppercase;display:flex;gap:13px;align-items:center}
+.eyebrow:after{content:"";width:45px;height:1px;background:currentColor}
+h1,h2,p{margin:0}
+h1{font:normal clamp(65px,7.3vw,105px)/1.1 var(--serif);letter-spacing:-.067em;margin:8px 0 12px -.034em}
+h1 em{color:var(--violet);font-weight:400;letter-spacing:-.066em;padding:0 .1em 0 .028em}
+.intro p{font-size:clamp(16px,1.38vw,20px);color:#554f5c;letter-spacing:-.018em}
+.wizard{width:34%;max-width:365px;position:absolute;right:1.8%;bottom:8px;overflow:visible;pointer-events:none}
+.desk{border:1px solid #b3acbf;background:var(--white);border-radius:14px;box-shadow:0 3px 0 #dcd7dc,0 10px 24px #2b184006;overflow:hidden}
+.bar{gap:14px;padding:16px 22px;font-size:14px}
+.controls{border-bottom:1px solid var(--line)}
+.group{gap:2px}
+.modes{background:#f0eeeb;border-radius:8px;padding:4px}
+.modes button{padding:9px 15px;color:#615a68;font-size:14px;font-weight:500;border-radius:5px}
+.modes button[aria-pressed=true]{background:var(--violet);color:white;box-shadow:0 1px 3px #3a147321}
+.modes button:hover:not([aria-pressed=true]){background:#e9e3f4;color:var(--violet)}
+.view{gap:26px}
+.spaces{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;white-space:nowrap}
+.spaces input{appearance:none;margin:0;background:#d5d0d6;border-radius:15px;padding:3px;width:34px;height:20px}
+.spaces input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 1px 2px #211c2c33;transition:transform .2s}
+.spaces input:checked{background:var(--violet)}
+.spaces input:checked:before{transform:translateX(14px)}
+.size{border-left:1px solid var(--line);padding-left:24px;gap:12px}
+.size output{font:14px var(--mono);width:4ch;white-space:nowrap}
+.size span{font:19px var(--serif)}
+.size input{appearance:none;background:linear-gradient(to right,var(--violet) 0 var(--amount,41%),#d8d3db var(--amount,41%) 100%);height:4px;border-radius:2px;width:clamp(90px,10vw,150px)}
+.size input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 2px var(--white)}
+.size input::-moz-range-thumb{border:2px solid var(--white);background:var(--violet);border-radius:50%}
+.paper{padding:35px 4% 42px;position:relative}
+#editor,.example,#ghost,#inline{font:normal var(--size,52px)/1.95 InklingTypePro,monospace;font-variant-ligatures:contextual;color:var(--ink);font-synthesis:none}
+.writing{position:relative}
+#ghost,#inline{white-space:pre-wrap;overflow-wrap:break-word;tab-size:4;margin:0;user-select:none}
+#ghost{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:hidden}
+.gap{position:relative}
+.gap::after{content:"\e110";font-family:InklingTypePro;visibility:visible;position:absolute;left:50%;top:50%;transform:translate(-.228em,-50%)}
+#proof{margin-top:20px;border-top:1px dashed #c8c0d3;padding-top:18px}
+#proof h2{font:600 13px var(--sans);color:var(--violet);margin-bottom:8px}
+#inline{font-size:clamp(29px,calc(var(--size) * .78),60px);max-height:35vh;overflow:auto}
+.hint b{color:#b8480c}
+.spaces:has(input:disabled){opacity:.55}
+#editor{display:block;resize:none;outline:none;padding:0;margin:0;width:100%;min-height:3.9em;max-height:max(52vh,4em);border:none;background:transparent;overflow:auto;caret-color:var(--violet);tab-size:4;scrollbar-color:#c7b8e3 transparent}
+#editor::placeholder{font:italic .7em/2.5 var(--serif);color:#8b8499}
+.paper:focus-within{box-shadow:inset 3px 0 var(--violet)}
+.bottom{border-top:1px solid var(--line);padding:12px 20px}
+.bottom button{padding:10px 13px}
+.sample{position:relative;gap:8px;margin-right:7px}
+.sample .icon{position:absolute;left:11px;pointer-events:none}
+.sample .chev{left:auto;right:10px;width:15px}
+select{appearance:none;border:1px solid var(--line);border-radius:7px;padding:9px 36px 9px 37px;font-weight:500;line-height:1.3}
+.play{color:var(--violet)}
+.play svg{width:16px}
+.legend{padding:23px 2px;color:var(--muted);font-size:14px;gap:15px}
+.hint{gap:9px}
+.hint .icon{color:var(--violet)}
+.spec{font:13px var(--mono)}
+footer{border-top:1px solid var(--line);gap:12px 24px;flex-wrap:wrap;color:var(--muted);font-size:14px;padding:19px 2px 26px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer a{font-weight:600}
+dialog{max-width:min(550px,92vw);color:var(--ink);background:var(--white);padding:34px;border:1px solid #b4abbf;border-radius:14px;box-shadow:0 25px 90px #1c0f4033}
+dialog::backdrop{background:#18102560;backdrop-filter:blur(3px)}
+dialog h2{font:normal 36px var(--serif);letter-spacing:-1.5px;margin:0 25px 16px 0}
+dialog p{font-size:15px;margin-top:12px;color:#534d5c}
+dialog code{color:#5c3dad}
+dialog .close{position:absolute;right:16px;top:16px;padding:9px}
+dialog .example{display:flex;gap:1em;justify-content:center;white-space:pre;background:var(--soft);border-radius:9px;font-size:clamp(28px,6vw,47px);padding:4px 8px 10px;margin:17px 0;font-feature-settings:"ss02"}
+dialog .links{border-top:1px solid var(--line);margin-top:20px;padding-top:15px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+#warning{color:#8e3220;margin:10px}
+@media(max-width:1000px){
+ .wrap{width:92%}.wizard{width:30%;right:0;bottom:17%}.hero{min-height:225px;padding:36px 0}.intro p{max-width:60vw}
+ .view{gap:14px}.size{padding-left:14px;gap:8px}.bar{padding:13px 16px}.modes button{padding:9px 11px}.paper{padding:26px 4% 32px}
+}
+@media(max-width:935px){
+ .controls{flex-wrap:wrap;justify-content:center;gap:13px}.view{justify-content:space-between;width:100%;padding:0 4px;max-width:440px}
+ .modes{width:100%;max-width:440px}.modes button{flex:auto}.size input{width:21vw}.spec{display:none}.hero{min-height:210px}
+ .legend{justify-content:center}.bottom .group{gap:0}.bottom button{padding:9px}.brand{font-size:23px}.brand svg{width:33px}.brand,nav{gap:6px}
+}
+@media(max-width:600px){
+ header{height:67px}.brand{font-size:21px;letter-spacing:-1px}.brand svg{width:28px}.wrap{width:92%}
+ nav button{font-size:13px;padding:9px}nav .action{font-size:13px;padding:10px;gap:5px}nav .wide{display:none}
+ .hero{min-height:0;padding:27px 0 23px}.eyebrow{font-size:11px;letter-spacing:1px}.eyebrow:after{width:24px}
+ h1{font-size:10vw;margin:9px 0 12px -.03em}.intro p{max-width:90vw;font-size:15px}.wizard{width:29%;top:4%;right:0}
+ .controls{padding:11px 10px 15px}.modes button{font-size:13px;padding:9px 7px}.view{font-size:13px;gap:12px;flex-wrap:wrap}
+ .size{width:100%;justify-content:space-between}.size input{flex:1}
+ .size{border:none;padding-left:0;gap:8px}.size output{font-size:13px}.spaces{gap:6px}
+ .paper{padding:16px 5% 24px}#editor{min-height:6em}.desk{border-radius:10px}
+ .bottom{gap:3px;padding:11px 9px}.bottom button{font-size:13px;gap:5px;padding:10px 8px}.bottom .icon{width:17px}
+ .sample{margin-right:2px}.sample select{font-size:13px;padding:9px 26px 9px 10px}.sample>.icon:first-child,.bottom .aux{display:none}
+ .legend{font-size:13px;padding-top:17px}.hint{align-items:flex-start}.hint svg{margin-top:1px}
+ dialog{padding:26px 20px}
+}
+@media(max-width:380px){nav{gap:0}nav .icon{display:none}.brand{font-size:19px}.brand svg{width:24px}.play span{display:none}.modes button{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.8 8M4 4v6h6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect fill="currentColor" x="5" y="5" width="14" height="14" rx="1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-1L21 6l-3-3L5 16z"/></symbol>
+ <path id="spark" d="M0-12C1-4 3-2 9 0 3 2 1 4 0 12-1 4-3 2-9 0-3-2-1-4 0-12Z"/>
+</svg>
+<div class="wrap">
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 42 42" aria-hidden="true">
+   <path d="M2 37 8 18l11-5 10 10-5 11-20 5 10-11a4 4 0 1 0-2-2Z" fill="currentColor"/>
+   <path d="M20 10 32 22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+   <use href="#spark" transform="translate(33 8) scale(.7)" fill="#714dd4"/>
+   <use href="#spark" transform="translate(9 7) scale(.4)" fill="#714dd4"/>
+  </svg>Magic Fonts
+ </div>
+ <nav>
+  <button id="about">About<span class="wide">the font</span></button>
+  <a class="action" href="InklingTypePro-Regular.ttf" download><svg class="icon"><use href="#download"/></svg><span>Download<span class="wide"> TTF</span></span></a>
+ </nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="intro">
+   <div class="eyebrow">Specimen № 01</div>
+   <h1>InklingType<em>Pro</em></h1>
+   <p>A font that reveals Inkling-2-Mini’s token boundaries and IDs as you type.</p>
+  </div>
+  <svg class="wizard" viewBox="0 0 380 246" aria-hidden="true">
+   <defs>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+     <circle r=".77" cx="2" cy="2" fill="#241937" opacity=".55"/>
+    </pattern>
+    <path id="cap" d="M154 117C180 96 184 63 206 47Q222 34 251 30L300 22Q306 22 302 27Q254 54 261 76L278 114Z"/>
+    <path id="star" d="M0-12 3-3 12-3 5 2 7 11 0 6-8 11-5 2-12-3-3-3Z"/>
+   </defs>
+   <g fill="#744ed2">
+    <use href="#spark" transform="translate(53 97) scale(1.45)"/>
+    <use href="#spark" transform="translate(86 64) scale(.68)"/>
+    <use href="#spark" transform="translate(138 86) scale(.8)"/>
+    <use href="#spark" transform="translate(335 117) scale(1.1)"/>
+    <use href="#spark" transform="translate(304 55) scale(.45)"/>
+    <use href="#spark" transform="translate(164 28) scale(.5)"/>
+    <use href="#spark" transform="translate(40 156) scale(.55)"/>
+    <circle cx="69" cy="143" r="2.5"/><circle cx="23" cy="118" r="1.8"/>
+    <circle cx="133" cy="58" r="1.9"/><circle cx="186" cy="40" r="2"/>
+    <circle cx="352" cy="145" r="2.2"/><circle cx="311" cy="158" r="1.6"/>
+    <circle cx="111" cy="94" r="1.8"/><circle cx="65" cy="42" r="1.5"/>
+   </g>
+   <g fill="#211c2c" font-family="Georgia,serif" font-style="italic">
+    <text transform="translate(98 45) rotate(15)" font-size="34">A</text>
+    <text transform="translate(19 78) rotate(-22)" font-size="24">b</text>
+    <text transform="translate(320 85) rotate(19)" font-size="27">?</text>
+   </g>
+   <g fill="none" stroke="#211c2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.5" stroke-dasharray="2 6" d="M80 109Q30 12 114 15Q173 24 116 71M293 64Q374 26 349 102"/>
+    <path d="M94 218H323M62 218H82M331 218H342" stroke-width="2"/>
+    <!-- robe and sleeves -->
+    <path fill="#a38ae5" d="M97 216Q88 198 109 165L133 174Q163 161 197 160L255 144Q293 152 310 191Q320 215 291 217Z"/>
+    <path fill="url(#screen)" stroke="none" d="M106 215Q130 194 134 173L202 155L263 149L294 179L275 214Z"/>
+    <path d="M127 206Q144 186 141 173M286 181Q282 183 280 189M295 187Q291 187 286 192"/>
+    <use href="#spark" transform="translate(299 199) scale(.55)" fill="#f7f5ee" stroke="none"/>
+    <path fill="#211c2c" d="m70 101 4-3 63 86-5 4z"/>
+    <path fill="#fffef9" d="M108 168Q98 160 102 153Q95 147 102 141L114 135Q119 134 119 140Q125 138 127 147Q136 145 134 158L131 173Q114 181 108 168Z"/>
+    <path d="m103 152 12-6m-8 14 10-6m10-6q-8 3-6 11"/>
+    <path fill="#7650cc" d="M99 173Q122 182 134 165L139 178Q119 196 96 184Z"/>
+    <path stroke-width="1.5" d="M55 121l7-8M94 106l-9-1M74 116l3 9M62 85l5 5"/>
+    <use href="#spark" transform="translate(73 98) scale(1.23)" fill="#ffdc7c" stroke-width="1.7"/>
+    <!-- beard, hair and spectacles -->
+    <path fill="#fffef9" d="M162 117Q139 135 158 149C142 175 182 191 208 202C243 213 264 192 261 175Q286 173 278 146Q290 134 266 113Z"/>
+    <path fill="url(#screen)" stroke="none" d="M234 120Q268 157 247 180Q275 170 275 147L273 118Z"/>
+    <path d="M258 150Q267 159 255 168M160 157Q162 173 184 176M232 185Q239 181 240 175" stroke-width="1.7"/>
+    <path fill="#f7f5ee" d="M166 111Q164 134 180 147Q210 160 239 132Q252 143 258 125Q260 114 245 116L239 110Z"/>
+    <path d="M239 121Q234 140 216 146M207 119Q196 115 190 122"/>
+    <g fill="#fffefa"><circle cx="178" cy="124" r="13"/><circle cx="218" cy="124" r="14"/></g>
+    <path d="M172 126q4-8 9-1m29 0q4-8 10-1m13-3 11-4"/>
+    <path fill="#fffefa" d="M194 124C174 139 190 147 201 137"/>
+    <path fill="#211c2c" d="M185 151Q199 173 209 149Z"/>
+    <path fill="#fffefa" d="M194 142Q176 135 167 151Q181 162 196 150Q213 162 229 149Q216 151 209 143Q202 136 194 142Z"/>
+    <path d="M186 169q8 10 19 10m-28-16q3 5 6 6m38-5q-2 6-10 8" stroke-width="1.6"/>
+    <!-- hat -->
+    <use href="#cap" fill="#805bda"/>
+    <path fill="url(#screen)" stroke="none" d="M301 23Q238 49 233 80L229 91L262 92Q248 61 301 23Z"/>
+    <path d="M202 60q12-19 48-22m-27 9 11-4m24 13-6 10" stroke-width="1.5"/>
+    <path fill="#211c2c" d="M175 92Q211 77 262 77L269 94L162 106Z"/>
+    <path fill="#ffdc7c" d="m210 82 22-2 2 16-23 2z"/>
+    <path fill="#211c2c" d="m216 86 11-1 1 7-11 1z"/>
+    <path fill="#805bda" d="M121 116Q119 107 163 98Q247 79 297 102Q322 111 279 115Q197 109 149 119Q124 125 121 116Z"/>
+    <path d="M132 114q11-6 46-11m6-1 8-1M249 98q29 1 40 7" stroke="#f7f5ee" stroke-width="1.45"/>
+    <path fill="#fffefa" d="M226 49Q216 69 236 67C220 83 204 59 226 49Z" stroke-width="1.4"/>
+    <use href="#star" transform="translate(196 78) scale(.41) rotate(-10)" stroke="none" fill="#ffdf8b"/>
+    <use href="#spark" transform="translate(246 54) scale(.55)" stroke="none" fill="#fffefa"/>
+    <use href="#spark" transform="translate(254 31) scale(.4)" stroke="none" fill="#fffefa"/>
+    <!-- open folio -->
+    <path fill="#6848be" d="M156 213L129 166Q158 166 211 190Q243 168 289 164L268 214L216 222Q211 230 202 222Z"/>
+    <path fill="#fffefa" d="M211 189Q190 164 138 161L156 206L206 215L215 215L266 206L282 157Q230 164 211 189Z"/>
+    <path d="M211 190v23m-61-44q26 1 52 18m19 1q20-15 51-22M154 175q19 1 37 10m55-4q8-5 24-7" stroke-width="1.6"/>
+    <path fill="#fffefa" d="M281 193Q270 189 266 194Q264 197 270 199Q262 198 262 203Q261 206 268 206Q262 208 265 212Q285 220 287 201Q287 195 281 193Z"/>
+    <path d="m269 199 7 1m-8 6 6 1" stroke-width="1.7"/>
+   </g>
+  </svg>
+ </div>
+ <section class="desk" aria-label="Interactive font specimen">
+  <div class="bar controls">
+   <div class="group modes" role="group" aria-label="Annotation style">
+    <button data-mode="all" aria-pressed="true">Tokens + IDs</button>
+    <button data-mode="lines" aria-pressed="false">Boundaries</button>
+    <button data-mode="plain" aria-pressed="false">Plain text</button>
+   </div>
+   <div class="group view">
+    <label class="spaces"><input type="checkbox" id="spaces">Whitespace</label>
+    <label class="spaces" title="Show all token IDs for each emoji"><input type="checkbox" id="expand">Expand emoji</label>
+    <label class="size"><span aria-hidden="true">A</span><input type="range" id="size" min="20" max="88" value="52" aria-label="Font size in pixels"><output for="size" id="px">52px</output></label>
+   </div>
+  </div>
+  <div class="paper">
+   <div class="writing">
+   <textarea rows="2" id="editor" aria-label="Type or paste text to try the font" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type or paste something…">The wizard typed 🧙‍♂️✨
+The cursor blinked twice.</textarea>
+   <pre id="ghost" aria-hidden="true"></pre>
+   </div>
+   <aside id="proof" hidden>
+    <h2>Line breaks and tabs shown inline</h2>
+    <pre id="inline" aria-hidden="true"></pre>
+   </aside>
+  </div>
+  <div class="bar bottom">
+   <div class="group">
+    <label class="sample">
+     <svg class="icon"><use href="#book"/></svg><select id="samples" aria-label="Sample text">
+      <option value="spell">The wizard</option>
+      <option value="tricks">Magic tricks</option>
+      <option value="emoji">Emoji &amp; gaps</option>
+      <option value="breaks">Line breaks</option>
+      <option value="inkling">From Inkling</option>
+      <option value="words">Long words</option>
+      <option value="code">Source code</option>
+      <option value="langs">Languages</option>
+      <option value="own" hidden>Custom text</option>
+     </select><svg class="icon chev"><use href="#chevron"/></svg>
+    </label>
+    <button class="play" id="replay" aria-label="Replay typing"><svg class="icon"><use href="#play"/></svg><span>Replay typing</span></button>
+   </div>
+   <div class="group">
+    <button id="resetText" title="Reset to the last sample" aria-label="Reset to the last sample"><svg class="icon"><use href="#reset"/></svg><span class="aux">Reset</span></button>
+    <button id="copyText" title="Copy plain text" aria-label="Copy plain text"><svg class="icon"><use href="#copy"/></svg><span class="aux" role="status">Copy text</span></button>
+   </div>
+  </div>
+ </section>
+ <p id="warning" role="alert" hidden>The font couldn’t load. Keep the WOFF2 file beside this page and reopen it in a modern browser.</p>
+ <div class="legend">
+  <p class="hint"><svg class="icon"><use href="#edit"/></svg><span>Type or paste above. <b>×3</b> means three tokens in one emoji. <b>✦</b> marks a missing label.</span></p>
+  <p class="spec">Anonymous Pro + Noto Emoji · v0.2</p>
+ </div>
+</main>
+<footer>
+ <p>The font estimates token splits. Your text stays in your browser.</p>
+ <div class="links">
+  <a href="InklingTypePro-Regular.woff2" download>WOFF2</a>
+  <a href="InklingTypePro-0.2.zip" id="bundle" download hidden>Offline kit</a>
+  <a href="https://github.com/osoleve/magic-fonts">GitHub ↗</a>
+ </div>
+</footer>
+</div>
+<dialog id="info" aria-labelledby="title">
+ <form method="dialog"><button class="close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></form>
+ <h2 id="title">Reading the type</h2>
+ <p>Each violet number identifies an Inkling-2-Mini token. Try adding a space before <b>cat</b> and watch the bracket and ID change.</p>
+ <div class="example"><span>cat</span><span> cat</span></div>
+ <p>With <b>Whitespace</b> on, a small diamond marks a space. An extra line shows hard breaks and tabs as arrows so the font can label them. Two line feeds together have ID <code>68014</code>. Wrapping the text adds no arrows.</p>
+ <p>One emoji may contain several tokens. <b>Expand emoji</b> shows their IDs in order, based on that emoji in isolation. Some gender and skin-tone variants share a monochrome drawing. Copying preserves the original sequence.</p>
+ <p>An amber spark means this face can’t give a reliable label. Inkling may still recognize the character. The specimen adds the same mark for characters drawn by a fallback font.</p>
+ <p>Install the TTF and enable contextual alternates (<code>calt</code>). Use <code>ss01</code> to hide IDs, <code>ss02</code> for spaces and <code>ss03</code> for expanded emoji. The merge order is approximate and wrapping can change a split.</p>
+ <p>Based on Mark Simonson’s Anonymous Pro and Google’s Noto Emoji. “From Inkling” replays a saved excerpt. Everything runs offline.</p>
+ <div class="links"><a href="InklingTypePro-Regular.ttf" download>TTF</a><a href="InklingTypePro-Regular.woff2" download>WOFF2</a><a href="OFL.txt">Text license</a><a href="NotoEmoji-OFL.txt">Emoji license</a><a href="Readme.txt">Credits</a></div>
+</dialog>
+<script>
+const $ = s => document.querySelector(s);
+const editor = $('#editor'), size = $('#size'), samples = $('#samples'), replay = $('#replay');
+// A short, saved completion excerpt. The pieces set the replay cadence only.
+const excerpt = ['The',' ','apprentice',' closed',' the',' book','.','\n\n','The',' ','wizard',' was',' waiting','.'];
+const texts = {
+  spell: editor.value,
+  tricks: '🤠🧙‍♂️\nabracadabra\ncat\n cat',
+  emoji: '🧙 🧙‍♂️ ✨ 🪄 ❤ ❤️\n👩🏽‍💻 🇺🇸 1️⃣ 🐈‍⬛\nMissing labels: ┌ ◊ 漢',
+  breaks: 'One break.\nTwo breaks.\n\nA\ttab.',
+  inkling: excerpt.join(''),
+  words: 'antidisestablishmentarianism\nsupercalifragilisticexpialidocious',
+  code: 'def cast(spell, times=3):\n    return " ".join([spell] * times)',
+  langs: 'Bonjour, déjà vu !\nΚαλημέρα κόσμε.\nПривет, мир!'
+};
+let selected = 'spell', mode = 'all', timer, original, copyTimer;
+const ghost = $('#ghost'), inspector = $('#inline'), expand = $('#expand');
+const segmenter = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
+// Generated from the font's character map. No token rules live in this page.
+const outside = /[^\u{0}\u{9}-\u{a}\u{d}\u{20}-\u{7e}\u{a0}-\u{17f}\u{192}\u{1fc}-\u{1ff}\u{218}-\u{21b}\u{2c6}-\u{2c7}\u{2d8}-\u{2dd}\u{384}-\u{386}\u{388}-\u{38a}\u{38c}\u{38e}-\u{3a1}\u{3a3}-\u{3ce}\u{401}-\u{40c}\u{40e}-\u{44f}\u{451}-\u{45c}\u{45e}-\u{45f}\u{490}-\u{491}\u{1e02}-\u{1e03}\u{1e0a}-\u{1e0b}\u{1e1e}-\u{1e1f}\u{1e40}-\u{1e41}\u{1e56}-\u{1e57}\u{1e60}-\u{1e61}\u{1e6a}-\u{1e6b}\u{1e80}-\u{1e85}\u{1ef2}-\u{1ef3}\u{200d}\u{2013}-\u{2015}\u{2018}-\u{201a}\u{201c}-\u{201e}\u{2020}-\u{2022}\u{2026}\u{2030}\u{2039}-\u{203a}\u{203c}\u{2044}\u{2049}\u{20ac}\u{20e3}\u{2116}\u{2122}\u{2126}\u{2139}\u{2194}-\u{2199}\u{21a9}-\u{21aa}\u{2202}\u{2206}\u{220f}\u{2211}-\u{2212}\u{221a}\u{221e}\u{222b}\u{2248}\u{2260}\u{2264}-\u{2265}\u{2303}\u{2318}\u{231a}-\u{231b}\u{2324}-\u{2326}\u{2328}\u{237d}\u{2388}\u{23ce}-\u{23cf}\u{23e9}-\u{23f3}\u{23f8}-\u{23fa}\u{2423}\u{24c2}\u{2500}\u{2502}\u{250c}\u{2510}\u{2514}\u{2518}\u{251c}\u{2524}\u{252c}\u{2534}\u{253c}\u{2550}-\u{256c}\u{25aa}-\u{25ab}\u{25b6}\u{25c0}\u{25c6}\u{25ca}\u{25fb}-\u{25fe}\u{2600}-\u{2604}\u{260e}\u{2611}\u{2614}-\u{2615}\u{2618}\u{261d}\u{2620}\u{2622}-\u{2623}\u{2626}\u{262a}\u{262e}-\u{262f}\u{2638}-\u{263a}\u{2640}\u{2642}\u{2648}-\u{2653}\u{265f}-\u{2660}\u{2663}\u{2665}-\u{2666}\u{2668}\u{267b}\u{267e}-\u{267f}\u{2692}-\u{2697}\u{2699}\u{269b}-\u{269c}\u{26a0}-\u{26a1}\u{26a7}\u{26aa}-\u{26ab}\u{26b0}-\u{26b1}\u{26bd}-\u{26be}\u{26c4}-\u{26c5}\u{26c8}\u{26ce}-\u{26cf}\u{26d1}\u{26d3}-\u{26d4}\u{26e9}-\u{26ea}\u{26f0}-\u{26f5}\u{26f7}-\u{26fa}\u{26fd}\u{2702}\u{2705}\u{2708}-\u{270d}\u{270f}\u{2712}-\u{2714}\u{2716}\u{271d}\u{2721}\u{2728}\u{2733}-\u{2734}\u{2744}\u{2747}\u{274c}\u{274e}\u{2753}-\u{2755}\u{2757}\u{2763}-\u{2764}\u{2795}-\u{2797}\u{27a1}\u{27b0}\u{27bf}\u{2934}-\u{2935}\u{2b05}-\u{2b07}\u{2b1b}-\u{2b1c}\u{2b50}\u{2b55}\u{3030}\u{303d}\u{3297}\u{3299}\u{e000}-\u{e007}\u{e109}-\u{e10a}\u{e10d}\u{e110}\u{f6c3}\u{f8ff}-\u{f900}\u{fb01}-\u{fb02}\u{fe0e}-\u{fe0f}\u{1f004}\u{1f0cf}\u{1f170}-\u{1f171}\u{1f17e}-\u{1f17f}\u{1f18e}\u{1f191}-\u{1f19a}\u{1f1e6}-\u{1f1ff}\u{1f201}-\u{1f202}\u{1f21a}\u{1f22f}\u{1f232}-\u{1f23a}\u{1f250}-\u{1f251}\u{1f300}-\u{1f321}\u{1f324}-\u{1f393}\u{1f396}-\u{1f397}\u{1f399}-\u{1f39b}\u{1f39e}-\u{1f3f0}\u{1f3f3}-\u{1f3f5}\u{1f3f7}-\u{1f4fd}\u{1f4ff}-\u{1f53d}\u{1f549}-\u{1f54e}\u{1f550}-\u{1f567}\u{1f56f}-\u{1f570}\u{1f573}-\u{1f57a}\u{1f587}\u{1f58a}-\u{1f58d}\u{1f590}\u{1f595}-\u{1f596}\u{1f5a4}-\u{1f5a5}\u{1f5a8}\u{1f5b1}-\u{1f5b2}\u{1f5bc}\u{1f5c2}-\u{1f5c4}\u{1f5d1}-\u{1f5d3}\u{1f5dc}-\u{1f5de}\u{1f5e1}\u{1f5e3}\u{1f5e8}\u{1f5ef}\u{1f5f3}\u{1f5fa}-\u{1f64f}\u{1f680}-\u{1f6c5}\u{1f6cb}-\u{1f6d2}\u{1f6d5}-\u{1f6d7}\u{1f6dc}-\u{1f6e5}\u{1f6e9}\u{1f6eb}-\u{1f6ec}\u{1f6f0}\u{1f6f3}-\u{1f6fc}\u{1f7e0}-\u{1f7eb}\u{1f7f0}\u{1f90c}-\u{1f93a}\u{1f93c}-\u{1f945}\u{1f947}-\u{1f9ff}\u{1fa70}-\u{1fa7c}\u{1fa80}-\u{1fa88}\u{1fa90}-\u{1fabd}\u{1fabf}-\u{1fac5}\u{1face}-\u{1fadb}\u{1fae0}-\u{1fae8}\u{1faf0}-\u{1faf8}\u{e0062}-\u{e0063}\u{e0065}\u{e0067}\u{e006c}\u{e006e}\u{e0073}-\u{e0074}\u{e0077}\u{e007f}]/u;
+function withMarks(target, text, onlyMarks) {
+  target.replaceChildren();
+  if (!outside.test(text) || mode === 'plain') {
+    if (!onlyMarks) target.textContent = text;
+    return;
+  }
+  const content = document.createDocumentFragment();
+  let cursor = 0;
+  for (const {index,segment} of segmenter.segment(text)) {
+    if (!outside.test(segment.normalize('NFC'))) continue;
+    const span = document.createElement('span');
+    span.className = 'gap';
+    span.textContent = segment;
+    content.append(text.slice(cursor,index),span);
+    cursor = index + segment.length;
+  }
+  content.append(text.slice(cursor));
+  target.append(content);
+}
+function syncMarks(){
+  ghost.scrollTop = editor.scrollTop;
+  ghost.scrollLeft = editor.scrollLeft;
+}
+editor.addEventListener('scroll',syncMarks);
+size.value = Math.max(30, Math.min(56, Math.floor(innerWidth / 22)));
+function fit() {
+  const top = editor.scrollTop;
+  editor.style.height = '0';
+  editor.style.height = editor.scrollHeight + 'px';
+  editor.scrollTop = top;
+  ghost.style.width = editor.clientWidth + 'px';
+  withMarks(ghost,editor.value,true);
+  syncMarks();
+  const show = $('#spaces').checked && /[\t\n]/.test(editor.value);
+  $('#proof').hidden = !show;
+  if (show) {
+    // Map layout controls to the font's printable aliases in this copy only.
+    withMarks(inspector, editor.value.replace(/\t/g,'\ue109').replace(/\n/g,'\ue10a'), false);
+  }
+}
+function update() {
+  expand.disabled = mode !== 'all';
+  const features = '"calt" '+Number(mode !== 'plain')+', "ss01" '+Number(mode === 'lines')+', "ss02" '+Number($('#spaces').checked)+', "ss03" '+Number(expand.checked && !expand.disabled);
+  for (const item of [editor,ghost,inspector]) item.style.fontFeatureSettings = features;
+  $('.paper').style.setProperty('--size', size.value+'px');
+  size.style.setProperty('--amount', (size.value-size.min)/(size.max-size.min)*100+'%');
+  $('#px').value = size.value + 'px';
+  fit();
+}
+function playLabel(){
+  const label = samples.value === 'inkling' ? 'Replay tokens' : 'Replay typing';
+  replay.querySelector('span').textContent = label;
+  replay.setAttribute('aria-label',label);
+}
+function stop(restore = false) {
+  clearTimeout(timer);
+  if (restore && original !== undefined) editor.value = original;
+  original = undefined;
+  replay.querySelector('use').setAttribute('href','#play');
+  playLabel();
+  fit();
+}
+function load() {
+  stop();
+  samples.value = selected;
+  playLabel();
+  editor.value = texts[selected];
+  editor.scrollTop = 0;
+  fit();
+}
+samples.onchange = () => { if (samples.value !== 'own') { selected = samples.value; load(); } };
+$('#resetText').onclick = load;
+$('#about').onclick = () => $('#info').showModal();
+$('#info').onclick = e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) e.currentTarget.close();
+};
+size.oninput = $('#spaces').onchange = expand.onchange = update;
+const modes = document.querySelectorAll('[data-mode]');
+for (const button of modes) button.onclick = () => {
+  mode = button.dataset.mode;
+  for(const b of modes) b.setAttribute('aria-pressed', b === button);
+  update();
+};
+editor.onfocus = () => stop(true);
+editor.oninput = () => { samples.value = 'own'; playLabel(); fit(); };
+replay.onclick = () => {
+  if (original !== undefined) { stop(true); return; }
+  if (!editor.value) load();
+  original = editor.value;
+  const generated = samples.value === 'inkling';
+  const chars = generated ? excerpt : Array.from(segmenter.segment(original), part => part.segment);
+  const stride = Math.ceil(chars.length / 600);
+  let i = 0;
+  editor.value = '';
+  replay.querySelector('use').setAttribute('href','#stop');
+  replay.querySelector('span').textContent = 'Stop replay';
+  replay.setAttribute('aria-label','Stop replay');
+  function tick() {
+    editor.value += chars.slice(i, i+stride).join('');
+    i += stride;
+    fit();
+    editor.scrollTop = editor.scrollHeight;
+    if(i < chars.length) timer = setTimeout(tick, generated ? 260 : Math.min(80, 20000*stride/chars.length));
+    else stop();
+  }
+  tick();
+};
+$('#copyText').onclick = async () => {
+  stop(true);
+  let ok = false;
+  try { await navigator.clipboard.writeText(editor.value); ok = true; }
+  catch { editor.select(); ok = document.execCommand('copy'); }
+  const label = $('#copyText span');
+  label.textContent = ok ? 'Copied!' : 'Select text';
+  label.style.display = 'inline';
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { label.textContent = 'Copy text'; label.style.display = ''; }, 1400);
+};
+window.addEventListener('resize',fit);
+// Only accept built-in sample names. Typed text never goes into the URL.
+const sample = location.hash.slice(1);
+if (Object.hasOwn(texts, sample)) {
+  selected = sample;
+  expand.checked = sample === 'tricks';
+  $('#spaces').checked = sample === 'breaks';
+  load();
+}
+$('#bundle').hidden = location.protocol === 'file:';
+update();
+document.fonts.load('48px InklingTypePro').then(fit, () => $('#warning').hidden = false);
+</script>
+</html>

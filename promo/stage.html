@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InklingTypePro • Magic Fonts • Recording stage</title>
+<style>
+@font-face{font-family:Ink;src:url(data:font/woff2;base64,{{face}}) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;height:100%;background:#151221}
+body{display:grid;place-items:center;--ink:#211c2c;--paper:#faf8f1;--violet:#6241bd;--mono:Consolas,monospace;--serif:Georgia,serif;color:var(--ink);font-family:var(--serif);cursor:none}
+svg{display:block}
+#stage{width:1080px;height:1080px;position:absolute;overflow:hidden;background:var(--paper);transform-origin:center;visibility:hidden}
+#stage.ready{visibility:visible}
+.row,.brand{display:flex;align-items:center}
+header{position:absolute;top:0;left:58px;right:58px;height:126px;justify-content:space-between;border-bottom:2px solid #c5c0c7}
+.brand{font:700 40px/1 var(--serif);letter-spacing:-2px;gap:12px}
+.brand svg{height:57px;width:57px}
+.title{font-size:43px;letter-spacing:-2.6px}
+em{font-weight:400;color:var(--violet)}
+.title em{padding-left:.03em}
+.scene{position:absolute;inset:126px 0 0;text-align:center;overflow:hidden}
+h1,h2,p{margin:0;font-weight:400}
+h2{position:absolute;top:55px;width:100%;font:92px/1.12 var(--serif);letter-spacing:-5px}
+h2 em{display:block;font-size:101px;letter-spacing:-5.8px;line-height:1.1}
+.box{width:100%;height:440px;position:absolute;top:253px;display:flex;align-items:center;justify-content:center}
+.sample{font:var(--fs)/1.7 Ink;white-space:pre;position:relative;display:block;flex:none;font-synthesis:none}
+.caret::after{content:"";position:absolute;left:100%;width:5px;top:19%;height:50%;background:var(--violet);opacity:var(--blink,1)}
+.tools{position:absolute;bottom:78px;left:62px;right:62px;height:124px;
+ justify-content:space-evenly;background:#fffefa;box-shadow:0 5px 0 #ddd6e6;border:2px solid #c7bfd2;border-radius:23px;
+ font:600 35px/1.2 "Segoe UI",sans-serif;letter-spacing:-1.2px}
+.tools .row{gap:22px;position:relative}
+.line{height:52px;width:2px;background:#ded8e1}
+.switch{position:relative;background:#d4cfd9;width:84px;height:48px;border-radius:40px}
+.switch i{width:36px;height:36px;border-radius:50%;background:white;box-shadow:0 2px 5px #1a0d3350;position:absolute;top:6px;left:6px}
+.active .switch{background:var(--violet)}
+.ring{border-radius:50%;border:4px solid #8665df;position:absolute;left:4px;top:-14px;width:76px;height:76px;pointer-events:none}
+.star{position:absolute;width:60px;height:76px;transform-origin:center;color:var(--violet);fill:currentColor}
+.star:nth-child(even){color:#e19026}
+.tracks{position:absolute;bottom:72px;left:61px;right:61px;display:flex;gap:7px;justify-content:space-between;
+ font:600 33px/1 "Segoe UI",sans-serif;letter-spacing:-1px;background:#ece9e6;border-radius:24px;padding:12px}
+.tracks span{padding:30px 23px;border-radius:15px;flex:1;white-space:nowrap;position:relative}
+.tracks .selected{background:var(--violet);color:white;box-shadow:0 4px 10px #2717391c}
+#spell .box{top:275px}
+#cat .box{top:270px}
+#cat h2 em{font-size:96px}
+#mark{position:absolute;inset:0;background:#452784;color:var(--paper);text-align:center;overflow:hidden}
+#mark .seal{position:absolute;top:55px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:25px;font:600 26px var(--mono);text-transform:uppercase;letter-spacing:6px;color:#e6defe}
+#mark .seal:before,#mark .seal:after{content:"";width:80px;height:2px;background:#b8a6e5}
+#moon{width:478px;height:478px;position:absolute;top:139px;left:301px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 12px #452784,0 0 0 14px #ad93ea}
+.wizard{position:absolute;top:96px;width:437px;left:19px}
+#mark h1{position:absolute;top:666px;width:100%;font-size:132px;line-height:1.1;letter-spacing:-8px}
+#mark em{color:#ffdb82;padding-left:5px}
+#mark p{font:400 46px/1.2 "Segoe UI",sans-serif;letter-spacing:-1.5px;position:absolute;top:844px;width:100%}
+#mark .format{position:absolute;bottom:69px;width:100%;font:28px var(--mono);letter-spacing:2.5px;color:#e4daf9}
+#mark .format b{color:#ffdb82;padding:0 16px}
+#wipe{position:absolute;inset:-2px;background:#6341bd;pointer-events:none;display:grid;place-items:center}
+#wipe svg{width:155px;height:215px;fill:#ffda78}
+@media(prefers-reduced-motion:reduce){.star{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{spark}}</svg>
+<main id="stage" aria-label="InklingTypePro live specimen. Space to pause, R to replay.">
+<header class="row">{{brand}}<div class="title">InklingType<em>Pro</em></div></header>
+<section class="scene" id="emoji">
+ <h2>Two emoji.<em>How many tokens?</em></h2>
+ <div class="dust"></div>
+ <div class="box"><span class="sample">🤠🧙‍♂️</span></div>
+ <div class="tools row"><div class="row"><div class="switch"><i></i></div>Token IDs</div><div class="line"></div><div class="row"><div class="switch"><i></i></div>Expand emoji</div></div>
+</section>
+<section class="scene" id="spell">
+ <h2>A font that shows<em>tokens as you type.</em></h2>
+ <div class="box"><span class="sample caret" style="--fs:150px"></span></div>
+ <div class="tracks"><span>Plain text</span><span>Boundaries</span><span>Tokens + IDs</span></div>
+</section>
+<section class="scene" id="cat">
+ <h2>Add one space.<em>Same word.</em></h2>
+ <div class="dust"></div>
+ <div class="box"><span class="sample" style="--fs:274px">cat</span></div>
+ <div class="tools row"><div class="row"><div class="switch"><i></i></div>Token IDs</div><div class="line"></div><div class="row"><div class="switch"><i></i></div>Whitespace</div></div>
+</section>
+<section id="mark">
+ <div class="seal">Magic Fonts &nbsp; № 01</div>
+ <div class="dust"></div>
+ <div id="moon">{{wizard}}</div>
+ <h1>InklingType<em>Pro</em></h1>
+ <p>Inkling-2-Mini’s tokens, built into a font.</p>
+ <div class="format">OPENTYPE<b>✦</b>TTF + WOFF2<b>✦</b>OFFLINE</div>
+</section>
+<div id="wipe"><svg viewBox="-10 -13 20 26"><use href="#spark"/></svg></div>
+</main>
+<script>
+// Each frame uses the actual shipped face and Unicode text. All annotations
+// and the emoji expansion are drawn entirely by the OpenType lookups.
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'), sheets=['#emoji','#spell','#cat','#mark'].map($);
+const args=new URLSearchParams(location.search);
+const duration=19.8;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){
+ const frame=Math.floor(Math.min(innerWidth,innerHeight)*(args.has('capture')?.8334:1)/2)*2;
+ stage.style.transform='scale('+(frame/1080)+')';
+}
+fit();onresize=fit;
+const clamp=t=>Math.max(0,Math.min(1,t));
+const ease=x=>{let t=clamp(x);return t*t*(3-2*t)};
+const out=x=>1-(1-clamp(x))**3;
+const write=(node,s)=>{if(node.textContent!==s)node.textContent=s};
+function dust(box,points){
+ box.innerHTML=points.map(([x,y,k],i)=>'<svg class="star" style="left:'+(x-30)+'px;top:'+(y-38)+'px;--k:'+k+'" viewBox="-10 -13 20 26"><use href="#spark"/></svg>').join('');
+}
+dust($('#emoji .dust'),[[109,371,.76],[175,482,.41],[918,420,.55],[951,523,.94],[111,591,.45],[865,330,.33]]);
+dust($('#cat .dust'),[[150,427,.54],[893,539,.88],[143,566,.33],[930,392,.36]]);
+dust($('#mark .dust'),[[122,372,.85],[240,480,.48],[190,250,.4],[880,479,.8],[916,289,.6],[826,358,.34],[151,532,.33],[988,410,.33]]);
+all('#mark .star').forEach((s,i)=>s.style.color=i%2?'#ffdb82':'#c4affe');
+all('.tools .row').forEach(s=>s.insertAdjacentHTML('beforeend','<div class="ring"></div>'));
+function flip(s,dt){
+ const u=ease(dt/.21);
+ s.classList.toggle('active',dt>=0);
+ s.querySelector('i').style.transform='translateX('+(u*36)+'px)';
+ const ring=s.querySelector('.ring'),r=clamp((dt+.04)/.54);
+ ring.style.opacity=(r>0 && r<1)?String(1-r):'0';
+ ring.style.transform='scale('+(0.35+1.6*r)+')';
+}
+function settings(node,show,expand=false,spaces=false,lines=false){
+ node.style.fontFeatureSettings='"calt" '+Number(show)+', "ss03" '+Number(expand)+', "ss02" '+Number(spaces)+', "ss01" '+Number(lines);
+}
+function caption(node,text,t){
+ write(node,text);
+ if(reduced)return;
+ const a=out(t/.36);
+ node.style.opacity=.3+.7*a;
+ node.style.transform='translateY('+(25*(1-a))+'px)';
+}
+function reveal(s,dt){
+ const a=out(dt/.44);
+ s.style.transform=reduced?'none':'translateY('+(35*(1-a))+'px)';
+ s.style.opacity=.2+.8*a;
+}
+function render(t){
+ let which=t<5.75?0:t<11.45?1:t<16.15?2:3;
+ sheets.forEach((s,i)=>s.hidden=i!==which);
+ let start=[0,5.75,11.45,16.15][which], d=t-start;
+ const scene=sheets[which],sample=scene.querySelector('.sample'),toggles=scene.querySelectorAll('.tools .row');
+ if(which===0){
+   const solved=d>=1.76, expanded=d>=3.10;
+   settings(sample,solved,expanded);
+   flip(toggles[0],d-1.76);flip(toggles[1],d-3.10);
+   caption(scene.querySelector('em'),solved?'Four tokens.':'How many tokens?',solved?d-1.76:1);
+   const size=expanded?193:314-46*ease((d-1.47)/.28);
+   sample.style.setProperty('--fs',size+'px');
+   const bob=expanded?1+.055*Math.sin(Math.PI*clamp((d-3.1)/.35)):1;
+   sample.style.transform='translateY('+(!solved?84:expanded?12:-5)+'px) scale('+bob+')';
+   scene.querySelector('.dust').style.opacity=1-ease((d-2.88)/.2);
+ }else if(which===1){
+   const word='abracadabra', times=[.28,.49,.72,.95,1.55,1.77,1.97,2.17,2.5,2.8,3.08];
+   const idx=times.filter(q=>q<=d).length;
+   write(sample,word.slice(0,idx));
+   const mode=d>=4.12&&d<4.91?0:2;
+   all('.tracks span').forEach((el,i)=>el.classList.toggle('selected',i===mode));
+   settings(sample,mode>0);
+   sample.style.setProperty('--blink',(d<3.25||Math.floor(d*3)%2===0)&&d<4?'1':'0');
+   reveal(scene,d);
+ }else if(which===2){
+   const changed=d>=1.75;
+   caption(scene.querySelector('em'),changed?'New token ID.':'Same word.',changed?d-1.75:d);
+   write(sample,changed?' cat':'cat');
+   flip(toggles[0],10);flip(toggles[1],d-.82);
+   settings(sample,true,false,d>=.82);
+   sample.classList.toggle('caret',d>=.5 && d<2.4);
+   sample.style.setProperty('--caret-x',changed?'22%':'-3%');
+   reveal(scene,d);
+ }else{
+   const p=out(d/.6);
+   $('#moon').style.transform='translateY('+(48-p*48)+'px) rotate('+(-4+p*4)+'deg) scale('+(.87+.13*p)+')';
+   reveal($('#mark h1'),d-.07);reveal($('#mark p'),d-.19);reveal($('#mark .format'),d-.3);
+ }
+ scene.querySelectorAll('.star').forEach((e,i)=>{
+   let k=+e.style.getPropertyValue('--k');
+   e.style.transform='scale('+(k*(.9+.21*Math.sin(4*t+1.6*i)))+') rotate('+(12*Math.cos(3*t+i))+'deg)';
+ });
+ const wipe=$('#wipe');
+ let cut=[5.75,11.45,16.15].find(x=>Math.abs(t-x)<.31);
+ wipe.hidden=!cut;
+ if(cut){
+   const q=(t-cut)/.31;
+   wipe.style.transform='translateX('+(q*q*q*102)+'%)';
+   wipe.querySelector('svg').style.transform='rotate('+(q*42)+'deg) scale('+(1-.6*q*q)+')';
+ }
+}
+let anchor=performance.now(), paused=args.has('at')?Number(args.get('at')):null;
+const now=()=>((performance.now()-anchor)/1000)%duration;
+function draw(){render(paused??now());requestAnimationFrame(draw)}
+function toggle(){if(paused===null)paused=now();else{anchor=performance.now()-paused*1000;paused=null}}
+addEventListener('keydown',e=>{
+ if(e.code==='Space'){toggle();e.preventDefault()}
+ if(e.code==='KeyR'){anchor=performance.now();paused=null}
+});
+stage.addEventListener('click',toggle);
+document.fonts.load('126px Ink','🤠🧙‍♂️cat').then(()=>{
+ anchor=performance.now();stage.classList.add('ready');draw();
+});
+</script>
+<style>
+#cat .caret::after{left:var(--caret-x);width:6px;top:24%;height:42%}
+[hidden]{display:none!important}
+</style>
+</html>
