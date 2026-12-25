@@ -4,3 +4,5 @@
 *.png binary
 vendor/*.txt -text
 dist/*.txt -text
+etymoji/dist/*.txt -text
+etymoji/large/*.txt -text

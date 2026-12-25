@@ -1,0 +1,31 @@
+MAGIC FONTS   /   02      Etymoji Atlas     0.2 study
+
+Etymoji's new artwork, font adaptation and adapted etymology data are
+offered under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+See CC-BY-SA-4.0.txt for terms, warranty disclaimer and conditions.
+
+Modified from Roboto Slab by the Magic Fonts project. The underlying
+typeface remains under the Apache License, Version 2.0, in Apache-2.0.txt.
+Copyright 2018 The Roboto Slab Project Authors
+https://github.com/googlefonts/robotoslab
+Roboto Slab is a trademark of Google.
+Changes include static instancing, new naming and metrics, new annotation
+outlines, a color palette and a replacement OpenType substitution program.
+Source revision in the Google Fonts repository
+https://github.com/google/fonts/tree/369504809965ab8a0e467ad1f2d00ea07eefe1d0/apache/robotoslab
+
+Lexical data adapted from English Wiktionary contributors, via the
+machine-readable English dictionary at https://kaikki.org/dictionary/English/
+and Wiktextract by Tatu Ylonen and contributors.
+https://github.com/tatuylonen/wiktextract
+https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+
+The Atlas study uses the October 1, 2026 English Wiktionary dump extracted
+on October 30 via Kaikki / Wiktextract, plus the 169-entry pilot.
+https://kaikki.org/dictionary/rawdata.html
+Contributors for each entry can be found via its page history in Sources.tsv.
+Changes include filtering senses, selecting one history per spelling,
+following English morphology, assigning codes and designing emblems.
+See coverage.json for the input checksum. Some entries refer to earlier
+Middle English forms. Contributor histories are linked from those entries.

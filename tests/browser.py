@@ -98,7 +98,7 @@ def check(page, site=None):
     assert not requests, requests
     if site:
         for selector, name in (("nav a.action", "InklingTypePro-Regular.ttf"),
-                               ("footer a[download]:first-child", "InklingTypePro-Regular.woff2"),
+                               ('footer a[download][href="InklingTypePro-Regular.woff2"]', "InklingTypePro-Regular.woff2"),
                                ("#bundle", "InklingTypePro-0.2.zip")):
             with page.expect_download() as pending:
                 page.click(selector)

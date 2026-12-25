@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7ef">
+<meta name="description" content="Type a sentence and watch an OpenType font trace English words back through other languages. Explore flags, borrowing routes and Old English forms.">
+<meta property="og:title" content="Etymoji · Magic Fonts">
+<meta property="og:description" content="Why do we raise cows but eat beef? Type a sentence and let a font trace the histories of its words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osoleve.github.io/magic-fonts/etymoji/">
+<meta property="og:image" content="https://osoleve.github.io/magic-fonts/etymoji/Preview.png">
+<meta property="og:image:alt" content="Etymoji draws tiny flags over karaoke, chef and pasta as you type.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23006b61' d='M2 37 8 18l11-5 10 10-5 11-20 5 10-11a4 4 0 1 0-2-2ZM18 10l3-3 14 14-3 3ZM33 0q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z'/%3E%3C/svg%3E">
+<title>Etymoji · Magic Fonts</title>
+<style>
+@font-face{font-family:Etymoji;src:url("Etymoji-Regular.woff2") format("woff2");font-display:swap}
+:root{--ink:#192e32;--paper:#faf7ef;--sea:#006b61;--rust:#ae4627;--muted:#566465;--hair:#cdc9b9;--white:#fffefa;--serif:Georgia,serif;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+main{width:min(1180px,90%);margin:auto}
+p,h1,h2{margin:0}
+::selection{background:#bfe4d8}
+a,button{font:inherit;font-weight:600;color:var(--sea);cursor:pointer;text-underline-offset:4px}
+button,select,input{cursor:pointer;accent-color:var(--sea)}
+button,select{background:transparent;border:none;font-size:15px;color:inherit}
+button{padding:10px 14px;border-radius:7px}
+button:hover{background:#e9e5d6}
+:focus-visible{outline:3px solid #d3714f;outline-offset:2px}
+header,nav,.brand,.hero,.tools,.row,.bar,.foot,.switch,.size,.info,.lookup,dialog>div{display:flex;align-items:center}
+header,.hero,.tools,.bar,.foot,.info,dialog>div{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid #a9afa4}
+.brand{font:700 26px/1 var(--serif);letter-spacing:-1.3px;gap:10px}
+.brand svg{width:37px}
+.sibling{font:600 14px "Segoe UI",sans-serif;letter-spacing:normal;text-decoration:none;border-left:1px solid var(--hair);padding:4px 0 4px 20px;margin-left:12px}
+.sibling:hover{text-decoration:underline}
+nav{gap:13px}
+.solid{display:inline-flex;align-items:center;text-decoration:none;background:var(--ink);color:white;border-radius:7px;padding:11px 17px;font-size:15px;gap:10px}
+.solid:hover{background:var(--sea)}
+.hero{padding:31px 0 38px;position:relative}
+.eyebrow,.tag{font:600 13px/1.3 var(--mono);color:var(--rust);letter-spacing:1.65px;text-transform:uppercase}
+h1{font:normal clamp(76px,8.1vw,114px)/1.08 var(--serif);letter-spacing:-.07em;margin:0 0 9px -.04em}
+h1 i{color:var(--sea);padding:0 .12em 0 .055em}
+.hero p{font-size:clamp(16px,1.4vw,20px);letter-spacing:-.015em;color:#34474a;text-wrap:balance}
+.map{width:35%;max-width:392px;position:absolute;right:2%;top:4%;height:93%;overflow:visible}
+.sheet{background:var(--white);border:1px solid #a8ada2;border-radius:14px;box-shadow:0 4px #dfded2,0 10px 28px #243e3108;overflow:hidden}
+.tools,.bar{flex-wrap:wrap;gap:14px;padding:16px 20px}
+.tools{border-bottom:1px solid var(--hair)}
+.switch{gap:2px;background:#efeee7;padding:4px;border-radius:9px;flex-wrap:wrap}
+.switch button{color:#465656;font-size:15px;flex:auto;padding:9px 18px;white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--sea);color:#fff;box-shadow:0 2px 3px #1e4e4312}
+.size{gap:14px;font:18px var(--serif)}
+output{font:14px var(--mono);width:4ch}
+input[type=range]{width:clamp(86px,10vw,145px)}
+.paper{padding:16px 4% 25px}
+.paper:focus-within{box-shadow:inset 3px 0 var(--sea)}
+textarea{display:block;font:normal 58px/1.8 Etymoji,serif;color:#17282d;resize:none;background:none;border:0;outline:0!important;margin:0;padding:0;width:100%;min-height:3.6em;max-height:60vh;caret-color:var(--rust)}
+.bar{border-top:1px solid var(--hair);padding:13px 20px}
+select{padding:9px 10px;font:500 15px "Segoe UI",sans-serif;border:1px solid var(--hair);border-radius:7px}
+.row{gap:8px}
+#replay,.tag{color:var(--sea)}
+#guide{padding:19px 1px 20px;font-size:15px;color:var(--muted)}
+.info{border-top:1px solid var(--hair);padding:22px 0 24px;gap:32px;align-items:flex-start}
+.info h2{font:normal 36px/1.15 var(--serif);letter-spacing:-1.1px;margin:5px 0 0;overflow-wrap:anywhere}
+.lookup{flex:1;gap:21px;align-items:flex-start}
+#detail{flex:1;min-width:145px}
+#history{font:normal 21px/1.35 var(--serif);color:var(--sea)}
+#note,.foot{font-size:14px;color:var(--muted)}
+#note{margin-top:7px}
+.info>a{font-size:14px;white-space:nowrap}
+.foot{padding:16px 0 26px;border-top:1px solid var(--hair);gap:18px;flex-wrap:wrap}
+.foot div{display:flex;flex-wrap:wrap;gap:8px 17px}
+.foot a{font-size:14px}
+.other{display:none}
+.bar svg,nav svg{height:18px;width:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#replay{min-width:133px}
+#guide strong{color:var(--sea)}
+#focus{max-width:14em}
+#search{cursor:text}
+dialog{width:min(680px,94vw);max-height:85vh;background:var(--paper);color:var(--ink);border:1px solid var(--hair);border-radius:15px;padding:25px}
+dialog::backdrop{background:#062a3080}
+dialog h2{font:normal 34px var(--serif)}
+dialog p{margin:10px 0 16px}
+dialog input{font:inherit;background:white;padding:10px 12px;border:1px solid var(--hair);border-radius:6px;width:100%;cursor:text}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:12px;gap:6px;max-height:44vh;overflow-y:auto}
+#list button{display:flex;justify-content:space-between;gap:6px;text-align:left;font:17px var(--serif);padding:9px;overflow-wrap:anywhere;min-width:0}
+#history,.lookup,.lookup>div{overflow-wrap:anywhere;min-width:0}
+#list small{font:13px var(--mono);color:var(--sea);align-self:center;flex:none}
+#list button:first-child{background:#e1eee7}
+#more{color:var(--sea);font-size:14px;justify-self:center;grid-column:1/-1}
+@media(max-width:760px){.sibling{display:none}.other{display:inline}}
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:1080px){main{width:93%}.tools{padding:13px;gap:10px;justify-content:center}.switch{flex:1 0 auto}.switch button{padding:8px 10px}.hero p{max-width:56vw}.info{gap:18px}.size{gap:7px}}
+@media(max-width:900px){.tools,.info{flex-wrap:wrap}.switch{width:100%;flex:1 0 100%}.size{width:100%;justify-content:center;gap:14px}.size input{flex:1}.bar{padding:12px}.map{width:40%;right:0}.lookup{flex:1 0 100%}.bar button{padding:9px}.bar .row{gap:2px}}
+@media(max-width:650px){
+ header{padding:15px 0}.brand{font-size:21px;gap:5px}.brand svg{width:27px}
+ nav{gap:5px}nav button,.solid{font-size:13px;gap:6px;padding:9px}
+ .hero{padding:23px 0 21px}.eyebrow,.tag{font-size:11px;letter-spacing:1px}h1{font-size:17vw;margin:4px 0 12px}
+ .map{width:32%;height:64%}.hero p{max-width:95%;font-size:15px}
+ .tools{padding:10px}.switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ .switch button{grid-column:span 2;font-size:13px;padding:9px 1px}.switch button:nth-child(n+4){grid-column:span 3}.paper{padding:14px 5% 20px}
+ .bar{gap:5px;flex-wrap:wrap;justify-content:space-between}.bar .row{justify-content:space-between;width:100%}
+ .bar select,.bar button{font-size:14px}.bar select{padding:8px;min-width:0;max-width:55%}#replay{min-width:0;white-space:nowrap}
+ #guide{font-size:14px}.info{padding:19px 0;gap:12px}.lookup{display:grid;gap:12px}
+ .lookup h2{font-size:30px}#history{font-size:19px}.foot{gap:10px}.long{display:none}
+ dialog{padding:17px}dialog h2{font-size:27px}
+}
+@media(max-width:365px){.brand{font-size:18px}.brand svg{width:21px}nav button,.solid{font-size:12px;padding:8px}.switch button{font-size:12px}.bar button{padding:7px 4px}.bar select{font-size:13px}.map{top:0}}
+</style>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true">
+  <path d="M2 37 8 18l11-5 10 10-5 11-20 5 10-11a4 4 0 1 0-2-2Z" fill="currentColor"/>
+  <path d="M20 10 32 22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <path d="M33 0Q34 8 40 9Q34 10 33 18Q32 10 26 9Q32 8 33 0M10 3Q11 7 14 8Q11 9 10 13Q9 9 6 8Q9 7 10 3" fill="#b94924"/>
+ </svg>Magic Fonts<a class="sibling" href="https://osoleve.github.io/magic-fonts/">← InklingTypePro</a></div>
+ <nav><button id="index">Word index</button><a class="solid" download href="Etymoji-Regular.ttf" aria-label="Download Etymoji TTF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><span class="long">Download </span>TTF</span></a></nav>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">Specimen № 02 &nbsp; / &nbsp; English</div>
+ <h1>Ety<i>moji</i></h1>
+ <p>Type a sentence and see where its words came from.</p></div>
+ <svg class="map" viewBox="0 0 384 208" fill="none" aria-hidden="true">
+  <defs>
+   <path id="star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#ad4829"/>
+   <g id="tick"><path d="M0-74v6M8-73v4M16-72l-1 4M23-70l-1 4M30-67l-2 4" stroke="#174844" stroke-width="1.3"/></g>
+   <g id="ticks"><use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/></g>
+   <path id="ray" d="M0 0L-13-13 0-88 13-13Z" stroke="#1f4946" stroke-width="1.5" fill="#faf7ef"/>
+   <g id="pointer"><use href="#ray"/><path d="M0 0L-13-13 0-88Z" fill="#164e4a"/></g>
+   <g id="four"><use href="#pointer"/><use href="#pointer" transform="rotate(90)"/><use href="#pointer" transform="rotate(180)"/><use href="#pointer" transform="rotate(270)"/></g>
+  </defs>
+  <g transform="translate(239 108) rotate(14)">
+   <circle r="76" fill="#f8efdc" stroke="#204947" stroke-width="2"/>
+   <circle r="64" stroke="#204947"/><circle r="61" stroke="#204947" stroke-width=".7"/>
+   <use href="#ticks"/><use href="#ticks" transform="rotate(90)"/><use href="#ticks" transform="rotate(180)"/><use href="#ticks" transform="rotate(270)"/>
+   <use href="#four" transform="rotate(45) scale(.63)"/><use href="#four"/>
+   <circle r="10" stroke="#184745" stroke-width="2" fill="#faf7ef"/><circle r="6" fill="#bc4826"/>
+   <g font-family="Georgia" text-anchor="middle" font-size="18" fill="#184745"><text y="-93">N</text><text y="102">S</text><text x="97" y="6">E</text><text x="-99" y="6">W</text></g>
+  </g>
+  <path d="M6 151C62 213 160 173 120 119C91 80 58 128 89 143C116 156 153 95 103 54" stroke="#9b694c" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <circle cx="7" cy="152" r="5" fill="#ae4627"/>
+  <g transform="translate(102 54) rotate(-14)" stroke="#234746" stroke-width="1.6" stroke-linejoin="round">
+   <path d="M0 0Q-19-20-54-12L-39 0-54 12Q-24 4 0 21Z" fill="#fffdf7"/>
+   <path d="M-26-9L-20 1-29 11-38 2Z" fill="#b94924" stroke="none"/>
+   <path d="M0-4V37" stroke-width="3"/><circle r="3" cy="-4" fill="#174844"/>
+  </g>
+  <use href="#star" x="32" y="96"/><use href="#star" x="162" y="33"/>
+  <use href="#star" x="350" y="71"/><use href="#star" x="329" y="164"/>
+  <path stroke="#234746" stroke-width="1.5" d="M40 115h10m-5-5v10M332 46h10m-5-5v10M138 192h10m-5-5v10M360 132h10m-5-5v10"/>
+ </svg>
+</section>
+<section class="sheet">
+ <div class="tools">
+  <div class="switch" role="group" aria-label="What to show">
+   <button data-view="0">Flags</button><button data-view="1">Earlier roots</button><button data-view="2">Routes</button><button data-view="3">Languages</button><button data-view="5">Old English</button>
+  </div>
+  <label class="size"><span aria-hidden="true">A</span><input type="range" min="26" max="88" id="size" aria-label="Font size"><output id="px" for="size"></output></label>
+ </div>
+ <div class="paper"><textarea id="editor" rows="2" aria-label="Type or paste English here" placeholder="Type or paste a sentence…" spellcheck="false" autocorrect="off" autocomplete="off"></textarea></div>
+ <div class="bar">
+  <div class="row"><select id="sample" aria-label="Choose a sample"></select><button id="replay">▷ &nbsp;Replay typing</button></div>
+  <div class="row"><button id="reset">Reset</button><button id="copy">Copy text</button></div>
+ </div>
+</section>
+<p id="guide" role="status"></p>
+<section class="info">
+ <div class="lookup"><div><div class="tag">Word notes</div><h2 id="focus"></h2></div>
+ <div id="detail"><p id="history"></p><p id="note"></p></div></div>
+ <a id="source" target="_blank" rel="noreferrer">Wiktionary ↗</a>
+</section>
+<div class="foot"><p id="summary"></p><div>
+ <a class="other" href="https://osoleve.github.io/magic-fonts/">InklingTypePro</a>
+ <a href="CREDITS.txt">Credits</a>
+ <a href="Etymoji-Regular.woff2" download>WOFF2</a>
+ <a href="Etymoji-Atlas-0.2.zip" download id="bundle" hidden>Offline kit</a>
+ <a href="https://github.com/osoleve/magic-fonts/tree/main/etymoji">GitHub ↗</a>
+</div></div>
+</main>
+<dialog aria-labelledby="heading">
+ <div><h2 id="heading">Word index</h2><button id="close" aria-label="Close">✕</button></div>
+ <p>Try a word, an inflection or a language. Pick a result to read its notes without changing your text.</p>
+ <input type="search" id="search" autofocus placeholder="Find a word or language…" aria-label="Find a word or language">
+ <div id="list"></div>
+</dialog>
+<script id="lexicon" type="application/json">{{WORDS}}</script>
+<script>
+const $=s=>document.querySelector(s), langs={{LANGS}};
+let words=JSON.parse($('#lexicon').textContent);
+const remote=$('#lexicon').dataset.src, atlas=!!remote||words.length>10000;
+$('#bundle').hidden=!remote;
+const samples=[
+ ['At the table','My sister sang karaoke.\nThe chef ate pasta.','karaoke'],
+ ['Field and feast','Cow and beef. Sheep and mutton.\nCalf and veal. Swine and pork.','beef'],
+ ['Trade routes','Tea, coffee and sugar.\nChocolate and vanilla.','coffee'],
+ ['Family ties','The chef and the chief.\nMy shirt and my skirt.','chief'],
+ ['Old English','The moon and the stars.\nMy heart and my home.','heart'],
+ ['Round trip','Emoji, sushi and anime.\nHaiku, ramen and origami.','anime'],
+ ['Word travellers','A dachshund at the ballet.\nA kimono in the sauna.','kimono']
+];
+const tips={
+ 0:'Flags stand for languages. Some borrowings use letter codes. Select a word to trace its history.',
+ 1:'The earliest stage included here. A longer history may exist. Try comparing chef and chief.',
+ 2:'Read from earlier to later. Each route shows selected stages. Click a word for the language names.',
+ 3:'The language that contributed the word to English. Click a word to read its full route.',
+ 5:'Only words inherited through Old English carry a mark. You see one ancestral spelling of the headword.'
+};
+if(atlas){
+ document.title='Etymoji Atlas · Magic Fonts';
+ $('.eyebrow').textContent='Specimen № 02  /  Atlas edition';
+ tips[0]='Flags and codes mark languages English borrowed from. Tap a word to explore its history.';
+ tips[1]='The earliest language in the selected history. A word may go back further. Try comparing chef and chief.';
+ tips[2]='Read › as “passed through” and +EN as “formed in English”. Tap a word to expand the codes.';
+ tips[3]='EN marks words formed in English. Other codes can show earlier influences as well as direct borrowings.';
+ tips[5]='Look for the Old English form above each headword and its inflections. Try sing, sings and sang.';
+ samples.splice(1,0,
+  ['Inflections','I sing, she sings, we sang.\nI swim, he swims, we swam.','sing'],
+  ['Stem families','Compute, computer, computers.\nScience, scientific, unscientific.','computer'],
+  ['A familiar line','The quick brown fox jumps over the lazy dog.','fox']);
+}
+const editor=$('#editor'), size=$('#size'), sample=$('#sample'), buttons=[...document.querySelectorAll('[data-view]')];
+let entries=new Map(), loading=!!remote, incomplete=false, selected=null;
+function indexWords(data){
+ words=data;
+ entries=new Map();
+ for(const item of words)for(const key of [item.word,...(item.forms||[])])entries.set(key,item);
+ $('#summary').textContent=loading?'Loading word notes…':(atlas?'Atlas 0.2':'Etymoji 0.1')+' · '+words.length.toLocaleString('en-US')+' headwords · '+entries.size.toLocaleString('en-US')+' spellings · One reading per word';
+}
+indexWords(words);
+let view=0, playing=null, timer, copyTimer, failed=false, replayHeight=0;
+for(const [i,[label]] of samples.entries())sample.add(new Option(label,i));
+function fit(){
+ const y=editor.scrollTop;
+ editor.style.height='0';
+ editor.style.height=Math.max(editor.scrollHeight+2,replayHeight)+'px';
+ editor.scrollTop=y;
+}
+function setSize(){
+ editor.style.fontSize=size.value+'px';
+ $('#px').value=size.value+'px';
+ fit();
+}
+function show(item,form){
+ selected=form||item?.word;
+ $('#source').hidden=!item;
+ const pretty=w=>w==='i'?'I':w;
+ $('#focus').textContent=item?pretty(item.word):'Explore';
+ $('#history').textContent=item?item.route.map(code=>langs[code]+' ('+code+')').join(' → ')+' → English':'Choose a word in your text or the word index.';
+ if(!item){
+  if(form)$('#history').textContent=loading?'Loading word notes…':incomplete?'Word index unavailable.':'No entry for “'+form.slice(0,40)+(form.length>40?'…':'')+'”.';
+  $('#note').textContent='A blank can mean a word is missing or the current view has no label for it.';
+  return;
+ }
+ $('#source').href=item.source||'https://en.wiktionary.org/wiki/'+encodeURIComponent(pretty(item.word))+'#English';
+ const notes=[];
+ if(form && form!==item.word)notes.push('“'+form+'” uses the headword “'+pretty(item.word)+'”.');
+ if(item.kind==='stem'){
+   let root=item, chain=[];
+   while(root?.stem && chain.length<20){chain.unshift(root.stem);root=entries.get(root.stem)}
+   $('#history').textContent=[...chain,item.word].join(' → ')+' · English formation';
+   notes.push('The stem traces back to '+langs[item.route[0]]+' ('+item.route[0]+'). The full word was formed in English.');
+ }else if(item.kind==='source'){
+   $('#history').textContent=langs[item.route[0]]+' ('+item.route[0]+') · related source';
+   notes.push('This connection may be indirect. The font leaves the borrowing flag blank.');
+ }else if(item.kind==='loan')notes.push('A borrowing in the selected Wiktionary entry.');
+ if(item.oe)notes.push('Old English '+item.oe+'.');
+ if(item.note)notes.push(item.note);
+ if(item.section)notes.push('English etymology '+item.section+'.');
+ $('#note').textContent=notes.join(' ')||'Follow the source link to see the entry and alternative readings.';
+}
+function inspect(){
+ const t=editor.value, pos=editor.selectionStart;
+ const key=(t.slice(0,pos).match(/[\p{L}\p{M}\d_]+$/u)?.[0]||'')+(t.slice(pos).match(/^[\p{L}\p{M}\d_]+/u)?.[0]||'');
+ if(!t.trim())show(null);
+ else if(key){
+  const form=key.toLowerCase().normalize('NFC');
+  show(entries.get(form),form);
+ }
+}
+function setMode(i){
+ view=i;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',i===Number(b.dataset.view)));
+ editor.style.fontFeatureSettings='"calt" 1'+(i?', "ss0'+i+'" 1':'');
+ $('#guide').textContent=failed?'Keep Etymoji-Regular.woff2 beside this HTML file and reopen it in a modern browser.':tips[i];
+ fit();
+}
+function stop(){
+ clearTimeout(timer);
+ if(playing!==null)editor.value=playing;
+ playing=null;
+ replayHeight=0;
+ $('#replay').textContent='▷  Replay typing';
+ fit();
+}
+function reset(){
+ stop();
+ const [,text,key]=samples[sample.selectedIndex];
+ editor.value=text;
+ editor.scrollTop=0;
+ show(entries.get(key),key);
+ fit();
+}
+buttons.forEach(b=>b.onclick=()=>setMode(Number(b.dataset.view)));
+size.value=Math.max(30,Math.min(66,Math.floor(innerWidth/19.6)));
+size.oninput=setSize;
+const views=[0,5,2,3,2,2,1,5,2,0];
+sample.onchange=()=>{reset();if(atlas)setMode(views[sample.selectedIndex])};
+$('#reset').onclick=reset;
+editor.onfocus=()=>{if(playing!==null)stop()};
+editor.oninput=()=>{fit();inspect()};
+editor.onclick=editor.onkeyup=editor.onselect=inspect;
+$('#replay').onclick=()=>{
+ if(playing!==null){stop();return}
+ if(!editor.value)reset();
+ replayHeight=editor.offsetHeight;
+ playing=editor.value;
+ const letters=Array.from(playing);
+ const stride=Math.ceil(letters.length/450);
+ let i=0;
+ $('#replay').textContent='■  Stop replay';
+ editor.value='';
+ function tick(){
+  editor.value+=letters.slice(i,i+stride).join('');
+  i+=stride;
+  fit();
+  editor.scrollTop=editor.scrollHeight;
+  if(i<letters.length)timer=setTimeout(tick,Math.min(90,20000*stride/letters.length));
+  else stop();
+ }
+ tick();
+};
+$('#copy').onclick=async e=>{
+ stop();
+ const button=e.currentTarget;
+ let ok=false;
+ try{await navigator.clipboard.writeText(editor.value);ok=true}
+ catch{editor.select();ok=document.execCommand('copy')}
+ button.textContent=ok?'Copied!':'Select text';
+ clearTimeout(copyTimer);
+ copyTimer=setTimeout(()=>button.textContent='Copy text',1300);
+};
+const dialog=$('dialog'), search=$('#search'), list=$('#list');
+function filter(){
+ const query=search.value.trim().toLowerCase().normalize('NFC');
+ list.replaceChildren();
+ const exact=entries.get(query);
+ function result(item){
+  const b=document.createElement('button'),badge=document.createElement('small');
+  badge.textContent=item.oe?'OE':item.route.join(item.kind==='stem'?'+':'›');
+  b.append(item.word==='i'?'I':item.word,badge);
+  b.onclick=()=>{show(item,item===exact?query:null);dialog.close();$('.info').scrollIntoView({block:'nearest'})};
+  list.append(b);
+ }
+ if(exact)result(exact);
+ const codes=new Set(Object.keys(langs).filter(c=>langs[c].toLowerCase().includes(query)));
+ let cursor=0;
+ function more(){
+  $('#more')?.remove();
+  const limit=list.children.length+80;
+  while(cursor<words.length){
+   const item=words[cursor++];
+   if(item===exact)continue;
+   if(!item.word.includes(query)&&!item.forms?.some(f=>f.includes(query))&&!item.oe?.includes(query)&&!item.route.some(c=>codes.has(c)))continue;
+   result(item);
+   if(atlas && list.children.length>=limit && cursor<words.length){
+    const b=document.createElement('button');
+    b.id='more'; b.textContent='More results ↓';
+    b.onclick=()=>{more();list.children[limit]?.focus()};
+    list.append(b);break;
+   }
+  }
+ }
+ more();
+ list.scrollTop=0;
+ if(!list.children.length)list.textContent=loading?'Loading the full index…':incomplete?'Full index unavailable. Reload to retry.':'No matching entries.';
+}
+$('#index').onclick=()=>{search.value='';filter();dialog.showModal()};
+$('#close').onclick=()=>dialog.close();
+search.oninput=filter;
+addEventListener('resize',fit);
+const examples=['table','inflections','routes','fox','feast','trade','family','old-english','round-trip','travellers'];
+function openExample(){
+ const idx=atlas?examples.indexOf(location.hash.slice(1)):-1;
+ sample.selectedIndex=idx<0?0:idx;
+ sample.onchange();
+}
+addEventListener('hashchange',openExample);
+setSize();openExample();if(!atlas)setMode(0);
+document.fonts.load('48px Etymoji').then(fit,()=>{failed=true;setMode(view)});
+if(remote)fetch(remote).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+ loading=false;
+ indexWords(data);
+ if(selected)show(entries.get(selected),selected);
+ if(dialog.open)filter();
+}).catch(()=>{
+ loading=false;incomplete=true;
+ $('#summary').textContent='Only sample notes loaded. Reload to retry or download the offline kit.';
+ if(selected)show(entries.get(selected),selected);
+ if(dialog.open)filter();
+});
+</script>
+</html>

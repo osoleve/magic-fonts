@@ -1,8 +1,30 @@
 # Magic Fonts 🧙‍♂️✨
 
-[**Play with the font**](https://osoleve.github.io/magic-fonts/) · [Download the offline kit](https://osoleve.github.io/magic-fonts/InklingTypePro-0.2.zip) · [TTF](https://osoleve.github.io/magic-fonts/InklingTypePro-Regular.ttf) · [WOFF2](https://osoleve.github.io/magic-fonts/InklingTypePro-Regular.woff2)
+Two OpenType fonts that annotate your text as you type. Copy the text and
+you get the original characters. Both fonts work offline.
 
-**№ 01 · InklingTypePro v0.2** is an OpenType font that shows how Inkling-2-Mini
+| Font | What it shows | Try it |
+| --- | --- | --- |
+| [Etymoji](etymoji/) | Borrowed words, language routes and Old English ancestors | [Demo](https://osoleve.github.io/magic-fonts/etymoji/) · [Offline kit](https://osoleve.github.io/magic-fonts/etymoji/Etymoji-Atlas-0.2.zip) |
+| InklingTypePro | Token boundaries and vocabulary IDs for Inkling-2-Mini | [Demo](https://osoleve.github.io/magic-fonts/#tricks) · [Offline kit](https://osoleve.github.io/magic-fonts/InklingTypePro-0.2.zip) |
+
+## № 02 · Etymoji Atlas
+
+[**Play with Etymoji**](https://osoleve.github.io/magic-fonts/etymoji/) · [TTF](https://osoleve.github.io/magic-fonts/etymoji/Etymoji-Regular.ttf) · [WOFF2](https://osoleve.github.io/magic-fonts/etymoji/Etymoji-Regular.woff2) · [How it works](etymoji/)
+
+[![Etymoji draws flag diacritics above karaoke, chef and pasta](etymoji/Preview.png)](https://osoleve.github.io/magic-fonts/etymoji/)
+
+Try [cow and beef](https://osoleve.github.io/magic-fonts/etymoji/#feast),
+[sing, sings and sang](https://osoleve.github.io/magic-fonts/etymoji/#inflections)
+or [compute, computer and computers](https://osoleve.github.io/magic-fonts/etymoji/#routes).
+Etymoji selects one reading per spelling from English Wiktionary. See the
+[guide, limits and credits](etymoji/) for its data sources and separate license.
+
+## № 01 · InklingTypePro
+
+[**Play with InklingTypePro**](https://osoleve.github.io/magic-fonts/) · [Download the offline kit](https://osoleve.github.io/magic-fonts/InklingTypePro-0.2.zip) · [TTF](https://osoleve.github.io/magic-fonts/InklingTypePro-Regular.ttf) · [WOFF2](https://osoleve.github.io/magic-fonts/InklingTypePro-Regular.woff2)
+
+**InklingTypePro v0.2** is an OpenType font that shows how Inkling-2-Mini
 might read ordinary text. The font draws the token boundaries and IDs. It works
 offline, in any app that supports the required OpenType features.
 
@@ -181,8 +203,8 @@ to check the live editor and downloads instead. The tests never require a live m
 
 ## Demo and promo
 
-Run `python tools/pages.py` to package the checked-in fonts, interactive
-specimen and offline kit in `.work/pages/`. Run
+Run `python tools/pages.py` to package both fonts, interactive
+specimens and offline kits in `.work/pages/`. Run
 `python -m http.server 8000 --bind 127.0.0.1 --directory .work/pages` to
 preview the site at [localhost](http://127.0.0.1:8000/). The
 [Pages workflow](.github/workflows/pages.yml) publishes changes from `main`.

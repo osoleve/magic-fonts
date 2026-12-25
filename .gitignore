@@ -6,3 +6,6 @@ vendor/tokenizer.json
 .work/
 *.zip
 promo/InklingTypePro-*
+etymoji/dist/Specimen.html
+etymoji/dist/Etymoji-Regular.*
+etymoji/dist/CREDITS.txt

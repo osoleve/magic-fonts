@@ -1,0 +1,32 @@
+MAGIC FONTS   /   02      Etymoji Regular     0.1 study
+
+Etymoji's new artwork, font adaptation and adapted etymology data are
+offered under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+See CC-BY-SA-4.0.txt for terms, warranty disclaimer and conditions.
+
+Modified from Roboto Slab by the Magic Fonts project. The underlying
+typeface remains under the Apache License, Version 2.0, in Apache-2.0.txt.
+Copyright 2018 The Roboto Slab Project Authors
+https://github.com/googlefonts/robotoslab
+Roboto Slab is a trademark of Google.
+Changes include static instancing, new naming and metrics, new annotation
+outlines, a color palette and a replacement OpenType substitution program.
+Source revision in the Google Fonts repository
+https://github.com/google/fonts/tree/369504809965ab8a0e467ad1f2d00ea07eefe1d0/apache/robotoslab
+
+Lexical data adapted from English Wiktionary contributors, via the
+machine-readable English dictionary at https://kaikki.org/dictionary/English/
+and Wiktextract by Tatu Ylonen and contributors.
+https://github.com/tatuylonen/wiktextract
+https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+Each entry below links to its contributors through the page history.
+Snapshot consulted on December 24, 2026.
+
+We selected senses and forms, abbreviated routes, selected Old English
+spellings and added teaching notes.
+These are editorial selections and may omit steps, variants and uncertainty.
+The hand-drawn color emblems are visual reminders for selected languages.
+They do not identify where a word originated or imply endorsement.
+
+English Wiktionary entries

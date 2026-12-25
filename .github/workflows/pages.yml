@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - dist/**
+      - etymoji/large/**
+      - etymoji/Preview.png
       - Preview.png
       - tools/pages.py
       - .github/workflows/pages.yml

@@ -34,6 +34,10 @@ header,.bar,footer,.hero,.legend{justify-content:space-between}
 header{height:86px;border-bottom:1px solid #c7c2bd}
 .brand{gap:10px;font:700 26px/1 var(--serif);letter-spacing:-1.3px}
 .brand svg{width:40px;height:40px}
+.brand .sibling{font:600 14px var(--sans);letter-spacing:normal;text-decoration:none;border-left:1px solid var(--line);padding:4px 0 4px 20px;margin-left:12px}
+.brand .sibling:hover{text-decoration:underline}
+.other{display:none}
+@media(max-width:760px){.brand .sibling{display:none}.other{display:inline}}
 nav{gap:16px}nav button{gap:4px}
 nav .action{padding:12px 19px}
 .hero{position:relative;min-height:265px;padding:40px 0 44px}
@@ -150,7 +154,7 @@ dialog .links{border-top:1px solid var(--line);margin-top:20px;padding-top:15px;
    <path d="M20 10 32 22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
    <use href="#spark" transform="translate(33 8) scale(.7)" fill="#714dd4"/>
    <use href="#spark" transform="translate(9 7) scale(.4)" fill="#714dd4"/>
-  </svg>Magic Fonts
+  </svg>Magic Fonts<a class="sibling" href="https://osoleve.github.io/magic-fonts/etymoji/">Etymoji →</a>
  </div>
  <nav>
   <button id="about">About<span class="wide">the font</span></button>
@@ -294,6 +298,7 @@ The cursor blinked twice.</textarea>
 <footer>
  <p>The font estimates token splits. Your text stays in your browser.</p>
  <div class="links">
+  <a class="other" href="https://osoleve.github.io/magic-fonts/etymoji/">Etymoji</a>
   <a href="InklingTypePro-Regular.woff2" download>WOFF2</a>
   <a href="InklingTypePro-0.2.zip" id="bundle" download hidden>Offline kit</a>
   <a href="https://github.com/osoleve/magic-fonts">GitHub ↗</a>
